@@ -1,6 +1,6 @@
 import { NativeModule, requireNativeModule } from 'expo';
 
-export type FintechSecurityModuleEvents = Record<never, never>;
+export type ExpoDeviceIdentifierModuleEvents = Record<never, never>;
 
 export const IdentifierErrorCodes = {
   /** No identifier could be obtained from the device. */
@@ -11,7 +11,7 @@ export const IdentifierErrorCodes = {
 
 export type IdentifierErrorCode = (typeof IdentifierErrorCodes)[keyof typeof IdentifierErrorCodes];
 
-declare class FintechSecurityModule extends NativeModule<FintechSecurityModuleEvents> {
+declare class ExpoDeviceIdentifierModule extends NativeModule<ExpoDeviceIdentifierModuleEvents> {
   /**
    * Returns a unique device identifier.
    *
@@ -25,4 +25,4 @@ declare class FintechSecurityModule extends NativeModule<FintechSecurityModuleEv
   getIdentifier(): Promise<string>;
 }
 
-export default requireNativeModule<FintechSecurityModule>('FintechSecurity');
+export default requireNativeModule<ExpoDeviceIdentifierModule>('ExpoDeviceIdentifier');

@@ -1,14 +1,14 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import FintechSecurity from 'fintech-security';
+import ExpoDeviceIdentifier from 'expo-device-identifier';
 
 import App from './App';
 
-jest.mock('fintech-security', () => ({
+jest.mock('expo-device-identifier', () => ({
   __esModule: true,
   default: { getIdentifier: jest.fn() },
 }));
 
-const mockGetIdentifier = FintechSecurity.getIdentifier as jest.Mock;
+const mockGetIdentifier = ExpoDeviceIdentifier.getIdentifier as jest.Mock;
 
 describe('App', () => {
   it('starts idle and does not call the module on mount', async () => {

@@ -1,4 +1,4 @@
-package expo.modules.fintechsecurity
+package expo.modules.deviceidentifier
 
 import android.content.Context
 import android.provider.Settings

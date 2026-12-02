@@ -1,7 +1,7 @@
 import Security
 import XCTest
 
-@testable import FintechSecurityCore
+@testable import ExpoDeviceIdentifierCore
 
 final class FakeKeychainStore: KeychainStoring {
   var storedValue: String?

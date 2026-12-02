@@ -1,6 +1,6 @@
 import { requireNativeModule } from 'expo';
 
-import FintechSecurity, { IdentifierErrorCodes } from '../index';
+import ExpoDeviceIdentifier, { IdentifierErrorCodes } from '../index';
 
 const mockGetIdentifier = jest.fn();
 
@@ -12,14 +12,14 @@ jest.mock('expo', () => ({
 }));
 
 describe('module registration', () => {
-  it('resolves the native module registered as FintechSecurity', () => {
-    expect(requireNativeModule).toHaveBeenCalledWith('FintechSecurity');
+  it('resolves the native module registered as ExpoDeviceIdentifier', () => {
+    expect(requireNativeModule).toHaveBeenCalledWith('ExpoDeviceIdentifier');
   });
 
   it('exposes getIdentifier from the native module', async () => {
     mockGetIdentifier.mockResolvedValueOnce('9f2f00b0c94e7e65');
 
-    await expect(FintechSecurity.getIdentifier()).resolves.toBe('9f2f00b0c94e7e65');
+    await expect(ExpoDeviceIdentifier.getIdentifier()).resolves.toBe('9f2f00b0c94e7e65');
   });
 });
 

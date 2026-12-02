@@ -20,7 +20,7 @@ config.resolver.nodeModulesPaths = [
 ];
 
 config.resolver.extraNodeModules = {
-  'fintech-security': '..',
+  'expo-device-identifier': '..',
 };
 
 config.watchFolders = [path.resolve(__dirname, '..')];

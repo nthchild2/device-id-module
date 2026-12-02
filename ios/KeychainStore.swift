@@ -14,7 +14,7 @@ protocol KeychainStoring {
 }
 
 struct KeychainStore: KeychainStoring {
-  private let service = "expo.modules.fintechsecurity"
+  private let service = "expo.modules.deviceidentifier"
 
   func read(key: String) throws -> String? {
     let query: [String: Any] = [

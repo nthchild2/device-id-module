@@ -1,2 +1,2 @@
-export { default } from './FintechSecurityModule';
-export * from './FintechSecurityModule';
+export { default } from './ExpoDeviceIdentifierModule';
+export * from './ExpoDeviceIdentifierModule';

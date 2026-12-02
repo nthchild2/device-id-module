@@ -1,5 +1,5 @@
 {
-  "name": "fintech-security-example",
+  "name": "expo-device-identifier-example",
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
@@ -26,7 +26,7 @@
   "jest": {
     "preset": "jest-expo",
     "moduleNameMapper": {
-      "^fintech-security$": "<rootDir>/../src/index"
+      "^expo-device-identifier$": "<rootDir>/../src/index"
     }
   },
   "expo": {

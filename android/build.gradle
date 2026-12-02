@@ -3,11 +3,11 @@ plugins {
   id 'expo-module-gradle-plugin'
 }
 
-group = 'expo.modules.fintechsecurity'
+group = 'expo.modules.deviceidentifier'
 version = '0.1.0'
 
 android {
-  namespace "expo.modules.fintechsecurity"
+  namespace "expo.modules.deviceidentifier"
   defaultConfig {
     versionCode 1
     versionName "0.1.0"

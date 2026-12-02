@@ -1,4 +1,4 @@
-# fintech-security
+# expo-device-identifier
 
 *Leer en [español](README.es.md)*
 
@@ -38,6 +38,10 @@ That profile rules out IDFV on iOS (it resets on reinstall when it is the vendor
 - **iOS: a UUID generated once and persisted in the Keychain**, with `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` and non-synchronizable. Keychain items survive app uninstall, which satisfies requirement 1. The `ThisDeviceOnly` + non-synchronizable attributes are what satisfy requirement 4: the item is excluded from iCloud Keychain sync and device-to-device restores, so the value never follows the user to a new phone. It dies on factory reset.
 - **Android: `ANDROID_ID`** (SSAID). Scoped per app-signing-key + user + device since Android 8. It satisfies every requirement as-is: survives reinstall, dies on factory reset, per-app scope, and never moves to another device. No permissions, no Google Play Services dependency which is relevant for devices without GMS like Huawei devices.
 
+### How it differs from `expo-application`
+
+`expo-application` already exposes platform identifiers: `getAndroidId()` on Android and `getIosIdForVendorAsync()` (IDFV) on iOS. On Android this module returns the same value. The difference is iOS: IDFV resets when the user uninstalls the vendor's last app, while the Keychain-persisted UUID here survives a reinstall. This module also gives both platforms one call, `getIdentifier()`, and typed error codes.
+
 ### How the iOS choice evolved
 
 The first candidate was IDFV: it is the simplest API that satisfies the literal contract (stable per install) and requires no storage. But IDFV resets on reinstall when it is the vendor's only installed app, which fails requirement 1, so the Keychain-persisted UUID became the chosen solution.
@@ -66,16 +70,16 @@ Failures cross the JS boundary as typed error codes (`ERR_IDENTIFIER_UNAVAILABLE
 
 | Consumer | Command |
 |---|---|
-| Expo app | `npx expo install fintech-security` |
-| Bare React Native with expo-modules-core | `npm i fintech-security` |
-| Bare React Native without Expo | `npx install-expo-modules && npm i fintech-security` |
+| Expo app | `npx expo install expo-device-identifier` |
+| Bare React Native with expo-modules-core | `npm i expo-device-identifier` |
+| Bare React Native without Expo | `npx install-expo-modules && npm i expo-device-identifier` |
 
 ## Usage
 
 ```ts
-import FintechSecurity from 'fintech-security';
+import ExpoDeviceIdentifier from 'expo-device-identifier';
 
-const id = await FintechSecurity.getIdentifier();
+const id = await ExpoDeviceIdentifier.getIdentifier();
 ```
 
 ## Scripts
@@ -115,11 +119,11 @@ Each test prints its result to the console (`testLogging` is configured in `andr
 
 Note: the module's `android/` folder is a Gradle subproject of the example app (standard `create-expo-module` layout), so the tests run through `example/android`. That project must exist first — complete the [example app setup](#running-the-example-app) once before running them. Only the module and its dependencies are compiled, not the app's APK.
 
-The Expo adapter (`FintechSecurityModule.kt`) is not unit-tested: it contains no logic — it resolves the Context and delegates to the provider. It is exercised end-to-end by the example app.
+The Expo adapter (`ExpoDeviceIdentifierModule.kt`) is not unit-tested: it contains no logic — it resolves the Context and delegates to the provider. It is exercised end-to-end by the example app.
 
 ### iOS
 
-The identifier logic lives in `DeviceIdentifierProvider` (UUID generation injected as a closure) on top of a `KeychainStoring` protocol; `KeychainStore` is the real implementation. The suite (`Tests/FintechSecurityCoreTests`, XCTest with a fake store) covers:
+The identifier logic lives in `DeviceIdentifierProvider` (UUID generation injected as a closure) on top of a `KeychainStoring` protocol; `KeychainStore` is the real implementation. The suite (`Tests/ExpoDeviceIdentifierCoreTests`, XCTest with a fake store) covers:
 
 - Stored value present → returned as-is, nothing generated or written
 - No value stored → a UUID is generated, persisted and returned
@@ -133,13 +137,13 @@ Run from the repo root:
 npm run test:ios
 ```
 
-The tests run through a minimal SwiftPM manifest (`Package.swift`) that compiles only the two pure Swift files. Reason: `example/ios` is generated and gitignored, so an XCTest target added to that Xcode project would not survive a re-prebuild; `swift test` is committed with the repo and needs no simulator. The Expo adapter (`FintechSecurityModule.swift`) follows the same rule as Android: no logic, no unit tests, exercised by the example app.
+The tests run through a minimal SwiftPM manifest (`Package.swift`) that compiles only the two pure Swift files. Reason: `example/ios` is generated and gitignored, so an XCTest target added to that Xcode project would not survive a re-prebuild; `swift test` is committed with the repo and needs no simulator. The Expo adapter (`ExpoDeviceIdentifierModule.swift`) follows the same rule as Android: no logic, no unit tests, exercised by the example app.
 
 ### TypeScript
 
 The module's JS surface (`src/__tests__/`, Jest with the `jest-expo` preset, `requireNativeModule` mocked) covers the contract:
 
-- The native module is resolved under the name `FintechSecurity`
+- The native module is resolved under the name `ExpoDeviceIdentifier`
 - `getIdentifier()` is exposed and passes the native result through
 - The rejection codes (`ERR_IDENTIFIER_UNAVAILABLE`, `ERR_IDENTIFIER_STORAGE_ACCESS`) stay stable
 
@@ -218,4 +222,4 @@ npx expo run:ios                       # builds, installs and starts Metro
 
 An emulator/simulator must be running (or a device connected) before `run:android` / `run:ios`. If the Android build fails with a JDK or SDK location error, see Prerequisites above.
 
-`example/android` is generated — it is not committed, so `prebuild` is required on a fresh clone. The example resolves `fintech-security` from the repo root via Metro's `extraNodeModules` (see `example/metro.config.js`); no `npm link` is needed.
+`example/android` is generated — it is not committed, so `prebuild` is required on a fresh clone. The example resolves `expo-device-identifier` from the repo root via Metro's `extraNodeModules` (see `example/metro.config.js`); no `npm link` is needed.

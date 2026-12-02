@@ -1,4 +1,4 @@
-# fintech-security
+# expo-device-identifier
 
 *Read this in [English](README.md)*
 
@@ -38,6 +38,10 @@ Este perfil descarta el IDFV en iOS (se resetea con la reinstalación cuando es 
 - **iOS: un UUID generado una sola vez y persistido en el Keychain**, con `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` y no sincronizable. Los items del Keychain sobreviven la desinstalación de la app, lo que satisface el requisito 1. Los atributos `ThisDeviceOnly` + no sincronizable son los que satisfacen el requisito 4: el item queda excluido de la sincronización de iCloud Keychain y de las restauraciones entre dispositivos, así que el valor nunca sigue al usuario a un teléfono nuevo. Se pierde con factory reset.
 - **Android: `ANDROID_ID`**. Con alcance por app-signing-key + usuario + dispositivo desde Android 8. Satisface todos los requisitos tal cual: sobrevive reinstalación, se pierde con factory reset, alcance por app, y nunca se traslada a otro dispositivo. No requiere permisos y ni dependencias de Google Play Services, lo cual es relevante para dispositivos sin GMS como los Huawei.
 
+### En qué se diferencia de `expo-application`
+
+`expo-application` ya expone identificadores de plataforma: `getAndroidId()` en Android y `getIosIdForVendorAsync()` (IDFV) en iOS. En Android este módulo devuelve el mismo valor. La diferencia está en iOS: el IDFV se resetea cuando el usuario desinstala la última app del vendor, mientras que el UUID persistido en Keychain de este módulo sobrevive la reinstalación. Además, este módulo ofrece una sola llamada para ambas plataformas, `getIdentifier()`, y códigos de error tipados.
+
 ### Cómo evolucionó la decisión de iOS
 
 El primer candidato fue el IDFV: es la API más simple que satisface el contrato literal (estable por instalación) y no requiere almacenamiento. Pero el IDFV se resetea con la reinstalación cuando es la única app instalada del vendor, lo que incumple el requisito 1, así que el UUID persistido en Keychain pasó a ser la solución elegida.
@@ -66,16 +70,16 @@ Los fallos cruzan la frontera hacia JS como códigos de error tipados (`ERR_IDEN
 
 | Consumidor | Comando |
 |---|---|
-| App Expo | `npx expo install fintech-security` |
-| React Native bare con expo-modules-core | `npm i fintech-security` |
-| React Native bare sin Expo | `npx install-expo-modules && npm i fintech-security` |
+| App Expo | `npx expo install expo-device-identifier` |
+| React Native bare con expo-modules-core | `npm i expo-device-identifier` |
+| React Native bare sin Expo | `npx install-expo-modules && npm i expo-device-identifier` |
 
 ## Uso
 
 ```ts
-import FintechSecurity from 'fintech-security';
+import ExpoDeviceIdentifier from 'expo-device-identifier';
 
-const id = await FintechSecurity.getIdentifier();
+const id = await ExpoDeviceIdentifier.getIdentifier();
 ```
 
 ## Scripts
@@ -115,11 +119,11 @@ Cada test imprime su resultado en consola (`testLogging` está configurado en `a
 
 Nota: el folder `android/` del módulo es un subproyecto Gradle de la app de ejemplo (layout estándar de `create-expo-module`), así que los tests corren a través de `example/android`. Ese proyecto debe existir primero — completa el [setup de la app de ejemplo](#correr-la-app-de-ejemplo) una vez antes de correrlos. Solo se compila el módulo y sus dependencias, no el APK de la app.
 
-El adaptador Expo (`FintechSecurityModule.kt`) no tiene unit tests: no contiene lógica — resuelve el Context y delega al provider. Lo ejercita end-to-end la app de ejemplo.
+El adaptador Expo (`ExpoDeviceIdentifierModule.kt`) no tiene unit tests: no contiene lógica — resuelve el Context y delega al provider. Lo ejercita end-to-end la app de ejemplo.
 
 ### iOS
 
-La lógica del identificador vive en `DeviceIdentifierProvider` (la generación del UUID se inyecta como closure) sobre un protocolo `KeychainStoring`; `KeychainStore` es la implementación real. La suite (`Tests/FintechSecurityCoreTests`, XCTest con un store fake) cubre:
+La lógica del identificador vive en `DeviceIdentifierProvider` (la generación del UUID se inyecta como closure) sobre un protocolo `KeychainStoring`; `KeychainStore` es la implementación real. La suite (`Tests/ExpoDeviceIdentifierCoreTests`, XCTest con un store fake) cubre:
 
 - Valor guardado presente → se devuelve tal cual, no se genera ni escribe nada
 - Sin valor guardado → se genera un UUID, se persiste y se devuelve
@@ -133,13 +137,13 @@ Se corren desde la raíz del repo:
 npm run test:ios
 ```
 
-Los tests corren a través de un manifest SwiftPM mínimo (`Package.swift`) que compila solo los dos archivos Swift puros. La razón: `example/ios` es generado y gitignorado, así que un target de XCTest agregado a ese proyecto de Xcode no sobreviviría un re-prebuild; `swift test` viaja commiteado con el repo y no necesita simulador. El adaptador Expo (`FintechSecurityModule.swift`) sigue la misma regla que Android: sin lógica, sin unit tests, ejercitado por la app de ejemplo.
+Los tests corren a través de un manifest SwiftPM mínimo (`Package.swift`) que compila solo los dos archivos Swift puros. La razón: `example/ios` es generado y gitignorado, así que un target de XCTest agregado a ese proyecto de Xcode no sobreviviría un re-prebuild; `swift test` viaja commiteado con el repo y no necesita simulador. El adaptador Expo (`ExpoDeviceIdentifierModule.swift`) sigue la misma regla que Android: sin lógica, sin unit tests, ejercitado por la app de ejemplo.
 
 ### TypeScript
 
 La superficie JS del módulo (`src/__tests__/`, Jest con el preset `jest-expo`, `requireNativeModule` mockeado) cubre el contrato:
 
-- El módulo nativo se resuelve con el nombre `FintechSecurity`
+- El módulo nativo se resuelve con el nombre `ExpoDeviceIdentifier`
 - `getIdentifier()` está expuesto y pasa el resultado nativo tal cual
 - Los códigos de rechazo (`ERR_IDENTIFIER_UNAVAILABLE`, `ERR_IDENTIFIER_STORAGE_ACCESS`) se mantienen estables
 
@@ -218,4 +222,4 @@ npx expo run:ios                       # compila, instala y arranca Metro
 
 Debe haber un emulador/simulador corriendo (o un dispositivo conectado) antes de ejecutar `run:android` / `run:ios`. Si el build de Android falla con un error de JDK o de ubicación del SDK, revisa los Prerrequisitos.
 
-`example/android` es generado, así que el `prebuild` es obligatorio en un clon fresco. El example resuelve `fintech-security` desde la raíz del repo vía `extraNodeModules` de Metro (ver `example/metro.config.js`); no se necesita `npm link`.
+`example/android` es generado, así que el `prebuild` es obligatorio en un clon fresco. El example resuelve `expo-device-identifier` desde la raíz del repo vía `extraNodeModules` de Metro (ver `example/metro.config.js`); no se necesita `npm link`.

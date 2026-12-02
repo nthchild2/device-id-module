@@ -1,9 +1,20 @@
 {
-  "name": "fintech-security",
+  "name": "expo-device-identifier",
   "version": "0.1.0",
-  "description": "Expo native module that returns a unique device identifier (FintechSecurity)",
+  "description": "Expo native module that returns a device identifier that survives reinstalls: a Keychain-persisted UUID on iOS, ANDROID_ID on Android",
   "main": "build/index.js",
   "types": "build/index.d.ts",
+  "files": [
+    "build",
+    "ios",
+    "android",
+    "expo-module.config.json",
+    "!android/build",
+    "!android/src/test",
+    "!android/src/androidTest",
+    "!**/__tests__",
+    "!**/__mocks__"
+  ],
   "scripts": {
     "build": "node internal/module_scripts/build.js",
     "clean": "node internal/module_scripts/clean.js",
@@ -11,7 +22,7 @@
     "test": "jest",
     "test:example": "cd example && CI=1 npx jest",
     "test:ios": "DEVELOPER_DIR=\"${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}\" swift test",
-    "test:android": "cd example/android && ./gradlew :fintech-security:testDebugUnitTest --rerun",
+    "test:android": "cd example/android && ./gradlew :expo-device-identifier:testDebugUnitTest --rerun",
     "test:all": "npm test && npm run test:example && npm run test:ios && npm run test:android",
     "prepare": "node internal/module_scripts/prepare.js",
     "open:ios": "node internal/module_scripts/open-ios.js",
@@ -20,10 +31,18 @@
   "keywords": [
     "react-native",
     "expo",
-    "fintech-security",
-    "FintechSecurity"
+    "expo-module",
+    "device-id",
+    "device-identifier",
+    "keychain",
+    "android-id",
+    "ios",
+    "android"
   ],
-  "repository": "https://github.com/nthchild2/device-id-module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nthchild2/device-id-module.git"
+  },
   "bugs": {
     "url": "https://github.com/nthchild2/device-id-module/issues"
   },

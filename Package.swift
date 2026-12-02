@@ -7,18 +7,18 @@
 import PackageDescription
 
 let package = Package(
-  name: "FintechSecurityCore",
+  name: "ExpoDeviceIdentifierCore",
   platforms: [.iOS(.v15), .macOS(.v12)],
   targets: [
     .target(
-      name: "FintechSecurityCore",
+      name: "ExpoDeviceIdentifierCore",
       path: "ios",
       sources: ["KeychainStore.swift", "DeviceIdentifierProvider.swift"]
     ),
     .testTarget(
-      name: "FintechSecurityCoreTests",
-      dependencies: ["FintechSecurityCore"],
-      path: "Tests/FintechSecurityCoreTests"
+      name: "ExpoDeviceIdentifierCoreTests",
+      dependencies: ["ExpoDeviceIdentifierCore"],
+      path: "Tests/ExpoDeviceIdentifierCoreTests"
     ),
   ]
 )
