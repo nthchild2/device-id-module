@@ -1,4 +1,4 @@
-package expo.modules.fintechsecurity
+package expo.modules.deviceidentifier
 
 import expo.modules.kotlin.exception.CodedException
 

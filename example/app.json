@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "fintech-security-example",
-    "slug": "fintech-security-example",
+    "name": "expo-device-identifier-example",
+    "slug": "expo-device-identifier-example",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "expo.modules.fintechsecurity.example"
+      "bundleIdentifier": "expo.modules.deviceidentifier.example"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +18,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "expo.modules.fintechsecurity.example"
+      "package": "expo.modules.deviceidentifier.example"
     }
   }
 }

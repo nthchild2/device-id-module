@@ -1,8 +1,8 @@
 import ExpoModulesCore
 
-public final class FintechSecurityModule: Module {
+public final class ExpoDeviceIdentifierModule: Module {
   public func definition() -> ModuleDefinition {
-    Name("FintechSecurity")
+    Name("ExpoDeviceIdentifier")
 
     AsyncFunction("getIdentifier") { () throws -> String in
       do {

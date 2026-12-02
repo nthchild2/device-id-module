@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Button, Text, View } from 'react-native';
-import FintechSecurity from 'fintech-security';
+import ExpoDeviceIdentifier from 'expo-device-identifier';
 
 import { styles } from './styles';
 
@@ -16,7 +16,7 @@ export default function App() {
   const loadIdentifier = useCallback(async () => {
     setState({ status: 'loading' });
     try {
-      const id = await FintechSecurity.getIdentifier();
+      const id = await ExpoDeviceIdentifier.getIdentifier();
       setState({ status: 'success', id });
     } catch (error) {
       const { code, message } = error as Error & { code?: string };
@@ -26,7 +26,7 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.header}>FintechSecurity</Text>
+      <Text style={styles.header}>ExpoDeviceIdentifier</Text>
       <View style={styles.card}>
         <Text style={styles.label}>Device identifier</Text>
         {state.status === 'idle' && (

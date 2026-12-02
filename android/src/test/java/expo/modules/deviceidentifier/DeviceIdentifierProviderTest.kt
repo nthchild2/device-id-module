@@ -1,4 +1,4 @@
-package expo.modules.fintechsecurity
+package expo.modules.deviceidentifier
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows

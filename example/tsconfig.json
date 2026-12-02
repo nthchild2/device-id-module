@@ -3,8 +3,8 @@
   "compilerOptions": {
     "strict": true,
     "paths": {
-      "fintech-security": ["../src/index"],
-      "fintech-security/*": ["../src/*"]
+      "expo-device-identifier": ["../src/index"],
+      "expo-device-identifier/*": ["../src/*"]
     }
   }
 }
